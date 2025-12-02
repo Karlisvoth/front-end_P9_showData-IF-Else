@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phone Shop React</title>
+</head>
+<body>
+	<div id="app"></div>
+    
+	<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+	<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+	<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+	<script type="text/babel">
+	const app = document.getElementById('app');
+	const root = ReactDOM.createRoot(app);
+
+	const phoneData = [
+		{ 
+            name: "iPhone X", 
+            price: 10000000, 
+            discount: 50,
+            image: "https://placehold.co/150x200?text=iPhone+X" 
+        },
+		{ 
+            name: "Oppo Find X", 
+            price: 14000000, 
+            discount: 30,
+            image: "https://placehold.co/150x200?text=Oppo+Find+X"
+        },
+		{ 
+            name: "Redmi Note X", 
+            price: 5000000, 
+            discount: 42,
+            image: "https://placehold.co/150x200?text=Redmi+Note"
+        },
+		{ 
+            name: "Vivo XYZ", 
+            price: 10000000, 
+            discount: 0,
+            image: "https://placehold.co/150x200?text=Vivo+XYZ"
+        },
+	];
+
+    function Product({ name, price, discount = 0, image }) {
+        return (
+        <div style={{ 
+            border: "1px solid #ccc", 
+            padding: "10px", 
+            margin: "10px", 
+            borderRadius: "8px", 
+			minWidth: "175px",
+            maxWidth: "300px",
+        }}>
+			<img src={image} alt={name} style={{ width: "100%", height: "auto", borderRadius: "5px" }} />
+            <h2>{name}</h2>
+            {discount > 0 && <p><s>Rp {price}</s> ({discount}%)</p>}
+            <p><b>Rp {parseInt(price) - parseInt(price) * (parseInt(discount) / 100)}</b></p>
+            <hr />
+        </div>
+        );
+    }
+
+    function App() {
+        return (
+        <div style={{ display: "flex", flexWrap: "wrap" }}>
+            {phoneData.map((phone, id) => (
+            <Product
+                key={id}
+                name={phone.name}
+                price={phone.price}
+                discount={phone.discount}
+                image={phone.image} // 3. Mengirim data gambar ke component
+            ></Product>
+            ))}
+        </div>
+        );
+    }
+
+	root.render(<App />);
+	</script>
+</body>
+</html>
